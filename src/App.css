@@ -1,0 +1,169 @@
+/* ===== Revised App.css — paste this file (overwrite current) ===== */
+
+/* Reset-ish */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: Inter, "Segoe UI", Roboto, -apple-system, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #f6f8fa 0%, #eef2f6 100%);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Center container both horizontally and vertically */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;      /* vertically center */
+  justify-content: center;  /* horizontally center */
+  padding: 32px 16px;
+}
+
+/* Card layout: centered, responsive, with comfortable width */
+.card {
+  width: 100%;
+  max-width: 800px;    /* controls the max width in center */
+  margin: 0 auto;      /* extra safeguard */
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15,23,42,0.06);
+}
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;      /* vertical center */
+  justify-content: center;  /* horizontal center */
+  padding: 32px 16px;
+  background: linear-gradient(180deg, #f6f8fa 0%, #eef2f6 100%);
+}
+
+/* top row (welcome + logout) */
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Tabs row: ensure tabs take available width and are visible */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+/* Tab style — ensure high contrast */
+.tab {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  border: 1px solid rgba(15,23,42,0.06);
+  cursor: pointer;
+  font-weight: 600;
+  color: #0b1220;           /* visible text color */
+}
+.tab:focus { outline: none; box-shadow: 0 6px 18px rgba(37,99,235,0.08); }
+
+/* Active tab clear and visible */
+.tab.active {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+}
+
+/* Headings */
+.card h1, .card h2 {
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #0b1220;
+}
+.card h1 { font-size: 20px; }
+.card h2 { font-size: 18px; }
+
+/* Controls (inputs, selects) — ensure bright background and readable text */
+input, textarea, select {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff !important;
+  color: #0b1220 !important;
+  font-size: 14px;
+}
+
+/* Buttons and block buttons */
+.button-row { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+button, .block-button {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+/* Primary / Secondary / Success / Warning */
+.primary { background: #2563eb; color: #fff; }
+.secondary { background: #e6e9ef; color: #0b1220; }
+.success { background: #059669; color: #fff; }
+.warning { background: #f59e0b; color: #fff; }
+
+/* Make block-button span full width but responsive */
+.block-button { display:block; width:100%; padding:14px; border-radius:10px; }
+
+/* Status box & helper text */
+.status-box { background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid rgba(15,23,42,0.03); margin-top: 8px; color: #0b1220; }
+.helper { color: #374151; margin-top: 8px; font-size: 13px; }
+
+/* Lists */
+ul { padding-left: 18px; margin-top: 8px; color: #0b1220; }
+li { margin-bottom: 8px; font-size: 15px; }
+
+/* Small top actions */
+.top-actions button { padding: 6px 10px; }
+
+/* Responsive adjustments */
+@media (max-width: 920px) {
+  .card { padding: 16px; max-width: 98%; }
+  .tabs { gap: 6px; overflow-x: auto; }
+  .top-row { gap: 8px; flex-direction: column; align-items: flex-start; }
+}
+
+/* Very small (mobile) */
+@media (max-width: 480px) {
+  .app-container { padding: 12px; align-items: flex-start; /* allow top spacing on tiny screens */ }
+  .card { padding: 14px; }
+  .tab { padding: 8px 10px; font-size: 14px; }
+}
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* force the container to full screen and center */
+.app-container {
+  display: flex !important;
+  align-items: center !important;      /* vertical center */
+  justify-content: center !important;  /* horizontal center */
+  height: 100vh;                       /* full viewport height */
+  width: 100%;                         /* full viewport width */
+  padding: 0;                          /* remove side padding */
+}
+
+/* the card stays centered */
+.card {
+  max-width: 800px;
+  width: 90%;              /* responsive scaling */
+  margin: auto;            /* extra safeguard */
+}
